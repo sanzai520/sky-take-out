@@ -41,9 +41,9 @@ public interface DishService {
     void updateWithFlavor(DishDTO dishDTO);
 
     /**
-     * 菜品起售或停售
-     * @param id
+     * 菜品起售停售
      * @param status
+     * @param id
      */
-    void updateStatus(Integer id, Integer status);
+    void startOrStop(Integer status, Long id);
 }

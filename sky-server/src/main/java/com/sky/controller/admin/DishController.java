@@ -26,61 +26,67 @@ public class DishController {
 
     /**
      * 新增菜品
+     *
      * @param dishDTO
      * @return
      */
     @PostMapping
     @ApiOperation("新增菜品")
-    public Result save(@RequestBody DishDTO dishDTO)
-    {
-        log.info("新增菜品:{}",dishDTO);
+    public Result save(@RequestBody DishDTO dishDTO) {
+        log.info("新增菜品:{}", dishDTO);
         dishService.saveWithFlavor(dishDTO);
         return Result.success();
     }
+
     @GetMapping("/page")
     @ApiOperation("菜品分页查询")
-    public Result<PageResult> pageQuery(DishPageQueryDTO dishPageQueryDTO)
-    {
-        log.info("菜品分页查询:{}",dishPageQueryDTO);
-        PageResult pageresult=dishService.pageQuery(dishPageQueryDTO);;
+    public Result<PageResult> pageQuery(DishPageQueryDTO dishPageQueryDTO) {
+        log.info("菜品分页查询:{}", dishPageQueryDTO);
+        PageResult pageresult = dishService.pageQuery(dishPageQueryDTO);
+        ;
         return Result.success(pageresult);
     }
+
     /**
      * 菜品批量删除
+     *
      * @param ids
      * @return
      */
     @DeleteMapping
     @ApiOperation("菜品批量删除")
-    public Result delete(@RequestParam List<Long> ids)
-    {
-        log.info("菜品批量删除：{}",ids);
+    public Result delete(@RequestParam List<Long> ids) {
+        log.info("菜品批量删除：{}", ids);
         dishService.deleteBath(ids);
         return Result.success();
     }
+
     @GetMapping("/{id}")
     @ApiOperation("根据id查询菜品详情")
-    public Result<DishVO> getById(@PathVariable Long id)
-    {
-        log.info("根据id查询菜品:{}",id);
-        DishVO dishVO=dishService.getByIdWithFlavor(id);
+    public Result<DishVO> getById(@PathVariable Long id) {
+        log.info("根据id查询菜品:{}", id);
+        DishVO dishVO = dishService.getByIdWithFlavor(id);
         return Result.success(dishVO);
     }
+
     @PutMapping
     @ApiOperation("菜品更新")
-    public Result update(@RequestBody DishDTO dishDTO)
-    {
-        log.info("修改菜品:{}",dishDTO);
+    public Result update(@RequestBody DishDTO dishDTO) {
+        log.info("修改菜品:{}", dishDTO);
         dishService.updateWithFlavor(dishDTO);
         return Result.success();
     }
 
+    /**
+     * 菜品起售停售
+     * @param status
+     * @param id
+     * @return
+     */
     @PostMapping("/status/{status}")
-    @ApiOperation("菜品起售和停售")
-    public Result updateStatus(@PathVariable Integer status, @PathVariable Integer id)
-    {
-        log.info("菜品起售或者停售:{}",status);
-        dishService.updateStatus(id,status);
+    @ApiOperation("菜品起售停售")
+    public Result<String> startOrStop(@PathVariable Integer status, Long id) {
+        dishService.startOrStop(status, id);
         return Result.success();
     }
 }
