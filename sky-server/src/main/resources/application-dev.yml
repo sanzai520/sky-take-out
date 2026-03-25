@@ -11,3 +11,7 @@ sky:
     accessKeyId: LTAI5tL8qwRkppmnfqXDJQk2
     accessKeySecret: Fernj5GXDYlzG2O0EnLXLo91AdoMzM
     bucketName: sanzaii
+  redis:
+    host: localhost
+    port: 6379
+

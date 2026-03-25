@@ -74,4 +74,13 @@ public class DishController {
         dishService.updateWithFlavor(dishDTO);
         return Result.success();
     }
+
+    @PostMapping("/status/{status}")
+    @ApiOperation("菜品起售和停售")
+    public Result updateStatus(@PathVariable Integer status, @PathVariable Integer id)
+    {
+        log.info("菜品起售或者停售:{}",status);
+        dishService.updateStatus(id,status);
+        return Result.success();
+    }
 }
