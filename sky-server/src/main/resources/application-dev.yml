@@ -14,4 +14,8 @@ sky:
   redis:
     host: localhost
     port: 6379
+  wechat:
+    appid: wxc04e0d10e40d6c4f
+    secret: ea742c00965a43c5b5dfe2d10ed2a52e
+
 
