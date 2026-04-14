@@ -42,7 +42,7 @@ public class UserServiceImpl implements UserService {
         User user=userMapper.getByOpenid(openid);
         if(user==null)
         {
-            User.builder()
+            user=User.builder()
                     .openid(openid)
                     .createTime(LocalDateTime.now())
                     .build();
@@ -68,6 +68,6 @@ public class UserServiceImpl implements UserService {
         String json= HttpClientUtil.doGet(WX_LOGIN,map);
         JSONObject jsonObject = JSONObject.parseObject(json);
         String openid=jsonObject.getString("openid");
-    return openid;
+        return openid;
     }
 }
