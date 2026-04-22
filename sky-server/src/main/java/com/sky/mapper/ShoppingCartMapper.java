@@ -21,7 +21,7 @@ public interface ShoppingCartMapper {
      * 根据id修改购物车商品数量
      * @param shoppingCart
      */
-    @Update("update shopping_cart set number=#{number) where id=#{id}")
+    @Update("update shopping_cart set number=#{number} where id=#{id}")
     void updateNumberById(ShoppingCart shoppingCart);
 
 
@@ -41,4 +41,10 @@ public interface ShoppingCartMapper {
     void deleteByUserId(Long userId);
     @Delete("delete from shopping_cart where id=#{id}")
     void deleteById(Long id);
+    /**
+     * 批量插入购物车数据
+     *
+     * @param shoppingCartList
+     */
+    void insertBatch(List<ShoppingCart> shoppingCartList);
 }
